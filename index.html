@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DELTA ALGO AI</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div><div class="brand">DELTA <span>ALGO AI</span></div><small>FUTURES RESEARCH TERMINAL · PAPER ONLY</small></div>
+    <div class="status"><i></i> ORDER EXECUTION DISABLED</div>
+  </header>
+  <main>
+    <section class="hero">
+      <div><p class="eyebrow">AI-ASSISTED MARKET RESEARCH</p><h1>Trade less noise.<br><em>Measure every signal.</em></h1>
+      <p class="muted">Delta Exchange public market data · Multi-strategy consensus · Backtesting</p></div>
+      <div class="hero-card"><small>ACTIVE CONFIGURATION</small><b>FUTURES / DELTA</b><span>Scalping · Intraday · Swing</span></div>
+    </section>
+    <section class="controls panel">
+      <label>Contract symbol<input id="symbol" value="BTCUSD"></label>
+      <label>Timeframe<select id="resolution"><option value="1">1 minute</option><option value="5" selected>5 minutes</option><option value="15">15 minutes</option><option value="60">1 hour</option><option value="240">4 hours</option><option value="D">1 day</option></select></label>
+      <button id="analyze">Analyze market</button>
+      <button class="secondary" id="health">Check backend</button>
+    </section>
+    <section class="grid">
+      <article class="panel signal">
+        <div class="panel-head"><span>LIVE SIGNAL</span><span class="pill" id="signalState">WAITING</span></div>
+        <h2 id="side">—</h2><p id="reason" class="muted">Connect backend and analyze a market.</p>
+        <div class="metrics">
+          <div><small>ENTRY</small><b id="entry">—</b></div><div><small>STOP LOSS</small><b id="sl">—</b></div>
+          <div><small>TARGET 1</small><b id="tp1">—</b></div><div><small>TARGET 2</small><b id="tp2">—</b></div>
+        </div>
+        <p class="muted" id="votes">No signal calculated yet.</p>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><span>ENGINE STATUS</span><span class="pill">RESEARCH</span></div>
+        <div class="status-row"><span>Delta public API</span><b id="apiStatus">Not checked</b></div>
+        <div class="status-row"><span>Strategy modules</span><b>10 loaded</b></div>
+        <div class="status-row"><span>Backtest engine</span><b>Available</b></div>
+        <div class="status-row"><span>Real orders</span><b class="danger">Disabled</b></div>
+        <div class="status-row"><span>Learning promotion</span><b>Gated</b></div>
+      </article>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><span>STRATEGY CONSENSUS</span><span class="muted">Rules are initial research heuristics</span></div>
+      <div id="strategies" class="strategy-list"><p class="muted">Run analysis to see each strategy vote.</p></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><span>BACKTEST</span><span class="muted">Simplified research simulation</span></div>
+      <div class="controls">
+        <label>Lookback days<input id="days" type="number" min="2" max="60" value="14"></label>
+        <button id="backtest">Run backtest</button>
+      </div>
+      <pre id="backtestResult">No backtest run yet.</pre>
+    </section>
+    <p class="foot">Educational research software. Signals are not financial advice. No performance or profit is guaranteed. Verify all exchange contract rules before relying on any result.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
