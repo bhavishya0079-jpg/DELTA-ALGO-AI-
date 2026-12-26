@@ -29,8 +29,13 @@ def ticker(symbol: str):
     return _get(f"/v2/tickers/{symbol.upper()}")
 
 def candles(symbol: str, resolution: str, start: int, end: int):
-    # Delta India history API uses Unix seconds and supports up to 2,000 candles/request.
+    resolution = str(resolution).strip()
+    if resolution.isdigit():
+        resolution = resolution + "m"
+
     return _get("/v2/history/candles", {
-        "resolution": resolution, "symbol": symbol.upper(),
-        "start": int(start), "end": int(end)
+        "resolution": resolution,
+        "symbol": symbol.upper(),
+        "start": int(start),
+        "end": int(end)
     })
